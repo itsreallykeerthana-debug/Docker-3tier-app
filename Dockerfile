@@ -1,7 +1,9 @@
-FROM node:22-alpine
-WORKDIR /app
-COPY package*.json ./
-RUN npm install
-COPY . .
-EXPOSE 5000
-CMD ["node","server.js"]
+
+# Use lightweight Nginx image
+FROM nginx:alpine
+
+# Copy frontend files into Nginx web directory
+COPY . /usr/share/nginx/html/
+
+# Nginx listens on port 80
+EXPOSE 80
