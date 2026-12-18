@@ -1,0 +1,37 @@
+
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: student-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      MYSQL_DATABASE: student_db
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./database/data:/var/lib/mysql
+
+  backend:
+    build: ./backend
+    container_name: student-backend
+    restart: always
+    ports:
+      - "5000:5000"
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: student_db
+    depends_on:
+      - mysql
+
+  frontend:
+    build: ./frontend
+    container_name: student-frontend
+    restart: always
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
